@@ -17,7 +17,13 @@ npm test
 5. Two open copies use optimistic version checking; a stale save returns a conflict. Copy unsaved text before reloading.
 
 ## Deployment
-Deploy to any Node host with persistent writable storage. `render.yaml` provides a Render Blueprint example, but its persistent disk plan may require payment. A no-cost reviewer-accessible deployment has not been verified. For a free deployment, replace file storage with a free-tier persistent database and configure the host accordingly; ephemeral filesystems do not satisfy persistence. Set `PORT` and `DATA_FILE` as needed.
+Deploy to any Node host with persistent writable storage. `render.yaml` provides a Render Blueprint example, but its persistent disk plan may require payment. ## Live Deployment
+
+The application is deployed on Railway.
+
+Live URL: https://ajaia-docs-production-86191af5.up.railway.app/
+
+The live application allows reviewers to test the document editor and sharing workflow using the demo users. For a free deployment, replace file storage with a free-tier persistent database and configure the host accordingly; ephemeral filesystems do not satisfy persistence. Set `PORT` and `DATA_FILE` as needed.
 
 ## Limitations
 Demo user selection is impersonation, not authentication. Shared users can edit, only owners can grant access. No real-time synchronization, autosave, revocation, or production authentication. Formatting is stored as sanitized HTML. Supported formatting tags are explicitly allowlisted; pasted content is plain text.
