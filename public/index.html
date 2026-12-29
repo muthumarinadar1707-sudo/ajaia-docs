@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ajaia Docs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-ul" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v5M4 14.5a1.5 1.5 0 1 1 2.5 1.1L4 18.5h3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19zM12 10v4M12 17h.01"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo"><svg class="icon"><use href="#i-doc"/></svg></span>
+      <div>
+        <strong>Ajaia Docs</strong>
+        <span class="tagline">Write and share documents with your team</span>
+      </div>
+    </div>
+
+    <div class="switcher">
+      <span class="switcher-label" id="switcher-label">Viewing as</span>
+      <div class="segmented" role="group" aria-labelledby="switcher-label">
+        <button type="button" data-user="alice" aria-pressed="true"><span class="avatar" aria-hidden="true" data-person="alice">A</span>Alice</button>
+        <button type="button" data-user="bob" aria-pressed="false"><span class="avatar" aria-hidden="true" data-person="bob">B</span>Bob</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Documents">
+      <button id="new" class="btn primary block" type="button">
+        <svg class="icon"><use href="#i-plus"/></svg>New document
+      </button>
+
+      <label class="upload" id="dropzone">
+        <svg class="icon"><use href="#i-upload"/></svg>
+        <span><strong>Import a file</strong><small>.txt or .md, up to 50 KB</small></span>
+        <input id="upload" type="file" accept=".txt,.md,text/plain,text/markdown" aria-label="Import a .txt or .md file, up to 50 KB">
+      </label>
+
+      <nav class="doc-nav" aria-label="Your documents">
+        <h2>My documents <span class="count" id="owned-count">0</span></h2>
+        <div id="owned" class="doc-list"></div>
+        <h2>Shared with me <span class="count" id="shared-count">0</span></h2>
+        <div id="shared" class="doc-list"></div>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <div id="status" class="status" role="status" aria-live="polite" hidden>
+        <svg class="icon"><use id="status-icon" href="#i-info"/></svg>
+        <span id="status-text"></span>
+      </div>
+
+      <section id="welcome" class="welcome">
+        <div class="hero">
+          <p class="eyebrow" id="greeting">Welcome, Alice</p>
+          <h1>Your team's documents, in one place</h1>
+          <p class="lead">Pick a document from the list, or start something new. Everything you save is kept for next time.</p>
+          <div class="hero-actions">
+            <button class="btn primary" type="button" data-action="new"><svg class="icon"><use href="#i-plus"/></svg>Create a document</button>
+            <button class="btn" type="button" data-action="import"><svg class="icon"><use href="#i-upload"/></svg>Import .txt or .md</button>
+          </div>
+        </div>
+
+        <h2 class="steps-title">Try it in three steps</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-icon"><svg class="icon"><use href="#i-pen"/></svg></span>
+            <h3>1. Write</h3>
+            <p>Create a document, add a title, format your text and press <b>Save</b>.</p>
+          </li>
+          <li>
+            <span class="step-icon"><svg class="icon"><use href="#i-users"/></svg></span>
+            <h3>2. Share</h3>
+            <p>Use the <b>Sharing</b> panel to give a teammate permission to edit.</p>
+          </li>
+          <li>
+            <span class="step-icon"><svg class="icon"><use href="#i-doc"/></svg></span>
+            <h3>3. Switch user</h3>
+            <p>Choose the other person at the top. The document appears under <b>Shared with me</b>.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="workspace" class="workspace" hidden>
+        <div class="doc-header">
+          <div class="title-wrap">
+            <label for="title">Document title</label>
+            <input id="title" maxlength="120" placeholder="Give your document a title">
+          </div>
+          <div class="save-area">
+            <span id="save-state" class="save-state"></span>
+            <button id="save" class="btn primary" type="button" title="Save (Ctrl+S)">Save</button>
+          </div>
+        </div>
+
+        <div class="workspace-body">
+          <div class="editor-card">
+            <div class="toolbar" role="toolbar" aria-label="Formatting">
+              <div class="tool-group">
+                <button type="button" data-cmd="formatBlock" data-value="p" title="Normal text">Text</button>
+                <button type="button" data-cmd="formatBlock" data-value="h1" title="Heading">Heading</button>
+              </div>
+              <div class="tool-group">
+                <button type="button" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold" aria-pressed="false"><b>B</b></button>
+                <button type="button" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic" aria-pressed="false"><i class="serif">I</i></button>
+                <button type="button" data-cmd="underline" title="Underline (Ctrl+U)" aria-label="Underline" aria-pressed="false"><u>U</u></button>
+              </div>
+              <div class="tool-group">
+                <button type="button" data-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list" aria-pressed="false"><svg class="icon"><use href="#i-ul"/></svg></button>
+                <button type="button" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list" aria-pressed="false"><svg class="icon"><use href="#i-ol"/></svg></button>
+              </div>
+            </div>
+            <div id="editor" contenteditable="true" role="textbox" aria-label="Document content" aria-multiline="true" data-placeholder="Start writing here…"></div>
+            <div class="editor-footer">
+              <span id="words">0 words</span>
+              <span class="hint">Select text, then choose a style above</span>
+            </div>
+          </div>
+
+          <aside class="share-panel" aria-labelledby="share-title">
+            <h2 id="share-title"><svg class="icon"><use href="#i-users"/></svg>Sharing</h2>
+            <p id="access" class="access"></p>
+            <ul id="people" class="people"></ul>
+            <div id="share-controls">
+              <label for="shareUser">Share with</label>
+              <select id="shareUser"></select>
+              <button id="share" class="btn block" type="button">Grant edit access</button>
+            </div>
+            <p id="share-note" class="note"></p>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Live deployment URL: Not deployed yet.
+Walkthrough video URL: Not recorded yet.
+Google Drive folder URL: Not created yet.
+Demo accounts: alice and bob (select in UI; no password).
