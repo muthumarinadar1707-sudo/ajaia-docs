@@ -1,4 +1,11 @@
-Live deployment URL: Not deployed yet.
-Walkthrough video URL: Not recorded yet.
-Google Drive folder URL: Not created yet.
-Demo accounts: alice and bob (select in UI; no password).
+Live Product URL:
+https://ajaia-docs-production-86191af5.up.railway.app
+
+GitHub Repository URL:
+https://github.com/muthumarinadar1707-sudo/ajaia-docs
+
+Walkthrough Video URL:
+https://drive.google.com/file/d/13Eu1E28HYKcp4ULOrI2DFS0vI-HWnQ-J/view?usp=sharing
+
+Google Drive Submission Folder:
+https://drive.google.com/drive/folders/17hozSV4Yy5o1e91PW-CQocEKZOypMvcb?usp=sharing
